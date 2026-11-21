@@ -116,13 +116,7 @@
     @endif
     @if ($section !== null && isset($settingsSections[$section]))
         @php
-            // Hoist the section-help lookup out of the Blade attribute
-            // to sidestep an operator-precedence trap: inside a
-            // `help_text="{!! ... !!}"` string attribute Blade compiles
-            // the `??` fallback as `'' . $arr['help'] ?? ''`, and the
-            // outer concat binds tighter than `??`, so PHP evaluates
-            // $arr['help'] unconditionally and warns on missing keys.
-            // Regular PHP `??` on its own line does the right thing.
+
             $sectionHelp = $settingsSections[$section]['help'] ?? '';
         @endphp
         <fieldset>
